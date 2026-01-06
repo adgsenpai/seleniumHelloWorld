@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form with Tailwind CSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="container mx-auto max-w-2xl">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">User Information Form</h1>
+            
+            <form id="userForm" class="space-y-6">
+                <!-- Name -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                    <input type="text" id="name" name="name" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Age (Radio Buttons) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Age Group</label>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <input type="radio" id="age18-25" name="age" value="18-25" required
+                                class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <label for="age18-25" class="ml-2 text-sm text-gray-700">18-25</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="age26-35" name="age" value="26-35"
+                                class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <label for="age26-35" class="ml-2 text-sm text-gray-700">26-35</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="age36-50" name="age" value="36-50"
+                                class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <label for="age36-50" class="ml-2 text-sm text-gray-700">36-50</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="age50plus" name="age" value="50+"
+                                class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <label for="age50plus" class="ml-2 text-sm text-gray-700">50+</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date Picker -->
+                <div>
+                    <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
+                    <input type="date" id="date" name="date" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Diet Preferences (Checkboxes) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Diet Preferences</label>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="vegetarian" name="diet" value="Vegetarian"
+                                class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <label for="vegetarian" class="ml-2 text-sm text-gray-700">Vegetarian</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="vegan" name="diet" value="Vegan"
+                                class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <label for="vegan" class="ml-2 text-sm text-gray-700">Vegan</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="glutenFree" name="diet" value="Gluten-Free"
+                                class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <label for="glutenFree" class="ml-2 text-sm text-gray-700">Gluten-Free</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="lactoseFree" name="diet" value="Lactose-Free"
+                                class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <label for="lactoseFree" class="ml-2 text-sm text-gray-700">Lactose-Free</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="keto" name="diet" value="Keto"
+                                class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <label for="keto" class="ml-2 text-sm text-gray-700">Keto</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit"
+                        class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-md hover:bg-blue-700 transition duration-200 focus:ring-4 focus:ring-blue-300">
+                        Submit Form
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Display -->
+        <div id="results" class="mt-8 bg-white rounded-lg shadow-lg p-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Form Details</h2>
+            <div id="formDetails" class="bg-gray-50 border border-gray-200 rounded-md p-6 font-mono text-sm whitespace-pre-wrap"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            
+            // Get name
+            const name = formData.get('name');
+            
+            // Get age
+            const age = formData.get('age');
+            
+            // Get date
+            const date = formData.get('date');
+            
+            // Get email
+            const email = formData.get('email');
+            
+            // Get diet preferences (multiple checkboxes)
+            const dietPreferences = formData.getAll('diet');
+            const diet = dietPreferences.length > 0 ? dietPreferences.join(', ') : 'None selected';
+            
+            // Format the output
+            const output = `
+╔════════════════════════════════════════════════════════════╗
+║                    FORM SUBMISSION DETAILS                  ║
+╚════════════════════════════════════════════════════════════╝
+
+📝 Name:              ${name}
+
+🎂 Age Group:         ${age}
+
+📅 Date of Birth:     ${date}
+
+📧 Email:             ${email}
+
+🍽️  Diet Preferences:  ${diet}
+
+────────────────────────────────────────────────────────────
+Submitted on: ${new Date().toLocaleString()}
+            `;
+            
+            // Display the results
+            document.getElementById('formDetails').textContent = output;
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Simple web server to host the HTML form
+  web:
+    image: nginx:alpine
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    ports:
+      - "8080:80"
+    networks:
+      - selenium-network
+
+  # Selenium test container
+  selenium:
+    build: .
+    depends_on:
+      - web
+    environment:
+      - CHROMEDRIVER_PATH=/usr/local/bin/chromedriver
+      - APP_URL=http://web:80/index.html
+    networks:
+      - selenium-network
+    # Optional: Mount code for development
+    volumes:
+      - ./app.py:/app/app.py
+
+networks:
+  selenium-network:
+    driver: bridge
